@@ -2,7 +2,9 @@
 
 namespace App\Domains\Documentation\Repositories\Contracts;
 
-interface DocumentationRepositoryInterface
-{
+use App\Domains\Shared\Repositories\Contracts\BaseRepositoryInterface;
 
+interface DocumentationRepositoryInterface extends BaseRepositoryInterface
+{
+    public function findBySlug(string $slug);
 }
