@@ -3,6 +3,7 @@
 namespace App\Domains\Documentation\Providers;
 
 use App\Domains\Documentation\Repositories\Contracts\DocumentationRepositoryInterface;
+use App\Domains\Documentation\Repositories\DocumentationRepository;
 use Illuminate\Support\ServiceProvider;
 
 class DocumentationServiceProvider extends ServiceProvider
@@ -12,7 +13,10 @@ class DocumentationServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        $this->app->bind(DocumentationRepositoryInterface::class);
+        $this->app->bind(
+            DocumentationRepositoryInterface::class,
+            DocumentationRepository::class
+        );
     }
 
     /**
