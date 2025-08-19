@@ -6,7 +6,7 @@ use App\Domains\API\Models\ApiKey;
 use App\Domains\API\Repositories\Contracts\ApiKeyRepositoryInterface;
 use App\Domains\Shared\Repositories\BaseRepository;
 
-class ApiKeyKeyRepository extends BaseRepository implements ApiKeyRepositoryInterface
+class ApiKeyRepository extends BaseRepository implements ApiKeyRepositoryInterface
 {
     public function __construct(ApiKey $model)
     {

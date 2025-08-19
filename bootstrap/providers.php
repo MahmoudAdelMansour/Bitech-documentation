@@ -1,7 +1,5 @@
 <?php
 
-use App\Domains\Shared\Repositories\Contracts\BaseRepository;
-
 return [
     App\Providers\AppServiceProvider::class,
     App\Domains\Documentation\Providers\DocumentationServiceProvider::class,

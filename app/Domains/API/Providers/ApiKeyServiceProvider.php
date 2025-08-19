@@ -2,7 +2,7 @@
 
 namespace App\Domains\API\Providers;
 
-use App\Domains\API\Repositories\ApiKeyKeyRepository;
+use App\Domains\API\Repositories\ApiKeyRepository;
 use App\Domains\API\Repositories\Contracts\ApiKeyRepositoryInterface;
 use Illuminate\Support\ServiceProvider;
 
@@ -15,7 +15,7 @@ class ApiKeyServiceProvider extends ServiceProvider
     {
         $this->app->bind(
             ApiKeyRepositoryInterface::class,
-            ApiKeyKeyRepository::class,
+            ApiKeyRepository::class,
         );
     }
 
@@ -24,6 +24,8 @@ class ApiKeyServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+
+        $this->loadViewsFrom(__DIR__.'/../routes/api.php', 'apiKey');
+
     }
 }

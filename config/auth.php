@@ -1,5 +1,9 @@
 <?php
 
+use App\Domains\User\Models\Admin;
+use App\Domains\User\Models\Developer;
+use App\Domains\User\Models\User;
+
 return [
 
     /*
@@ -37,8 +41,18 @@ return [
 
     'guards' => [
         'web' => [
-            'driver' => 'session',
+            'driver'   => 'session',
             'provider' => 'users',
+        ],
+
+        'developer' => [
+            'driver'   => 'session',
+            'provider' => 'developers',
+        ],
+
+        'admin' => [
+            'driver'   => 'session',
+            'provider' => 'admins',
         ],
     ],
 
@@ -62,13 +76,18 @@ return [
     'providers' => [
         'users' => [
             'driver' => 'eloquent',
-            'model' => env('AUTH_MODEL', \App\Domains\User\Models\User::class),
+            'model' => User::class,
         ],
 
-        // 'users' => [
-        //     'driver' => 'database',
-        //     'table' => 'users',
-        // ],
+        'developers' => [
+            'driver' => 'eloquent',
+            'model' => Developer::class,
+        ],
+
+        'admins' => [
+            'driver' => 'eloquent',
+            'model' => Admin::class,
+        ]
     ],
 
     /*
@@ -93,8 +112,22 @@ return [
     'passwords' => [
         'users' => [
             'provider' => 'users',
-            'table' => env('AUTH_PASSWORD_RESET_TOKEN_TABLE', 'password_reset_tokens'),
-            'expire' => 60,
+            'table'    => 'password_reset_tokens',
+            'expire'   => 60,
+            'throttle' => 60,
+        ],
+
+        'developers' => [
+            'provider' => 'developers',
+            'table'    => 'password_reset_tokens',
+            'expire'   => 60,
+            'throttle' => 60,
+        ],
+
+        'admins' => [
+            'provider' => 'admins',
+            'table'    => 'password_reset_tokens',
+            'expire'   => 30,
             'throttle' => 60,
         ],
     ],
