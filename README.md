@@ -127,3 +127,60 @@ The CQRS pattern separates write operations (commands) from read operations (que
 
 5- Response
     * The Controller returns the appropriate response (View or JSON).
+
+* Purpose
+
+Handles login attempts for multiple user types (User, Admin, Developer) from a single login form, switching guards automatically based on the email provided.
+
+# Flow
+
+1- User submits email & password via login form.
+
+2- Controller checks which table (users, admins, developers) contains the email.
+
+3- Calls the corresponding auth service:
+
+    ##  UserAuthService → web guard
+    
+    ## AdminAuthService → admin guard
+    
+    ## DeveloperAuthService → developer guard
+
+4- If authentication succeeds → redirect to dashboard.
+
+5- If email not found or credentials invalid → redirect back with error.
+
+# Auth Services
+
+Each service uses a specific guard:
+
+## // Attempt login using the correct guard
+### $userAuthService->attemptLogin($credentials);       // web guard
+### $adminAuthService->attemptLogin($credentials);      // admin guard
+### $developerAuthService->attemptLogin($credentials);  // developer guard
+
+## 📌 JWT Authentication System Documentation
+### 📖 Overview
+
+This task implements a JWT-based Authentication System for developers using Laravel.
+The system ensures secure authentication, authorization, and rate-limiting with features 
+like token blacklisting, refresh tokens, introspection, and cleanup jobs.
+
+# Features Implemented
+
+### JWT Authentication using tymon/jwt-auth package.
+
+# Redis Integration
+
+### Redis is used to store blacklisted tokens and rate-limiting counters.
+
+# Endpoints
+
+🔹 Authentication
+
+## POST /developer/login → Generate JWT (requires email + password).
+## POST /developer/logout → Invalidate current token (blacklist).
+## POST /developer/refresh → Refresh expired token.
+🔹 Debugging
+
+## GET /developer/introspect → Inspect JWT (status, expiration, claims).

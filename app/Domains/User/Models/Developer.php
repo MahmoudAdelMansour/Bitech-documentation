@@ -4,8 +4,9 @@ namespace App\Domains\User\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Tymon\JWTAuth\Contracts\JWTSubject;
 
-class Developer extends Authenticatable
+class Developer extends Authenticatable implements JWTSubject
 {
     protected $fillable = [
         'name',
@@ -34,5 +35,15 @@ class Developer extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function getJWTIdentifier()
+    {
+        return $this->getKey();
+    }
+
+    public function getJWTCustomClaims(): array
+    {
+        return [];
     }
 }

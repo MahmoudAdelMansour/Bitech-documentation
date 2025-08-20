@@ -1,18 +1,19 @@
 <?php
 
+use App\Domains\User\Http\Controllers\Api\Developer\DeveloperAuthController;
 use App\Domains\User\Http\Controllers\Auth\ForgotPasswordController;
 use App\Domains\User\Http\Controllers\Auth\LoginController;
 use App\Domains\User\Http\Controllers\Auth\RegisterController;
 use App\Domains\User\Http\Controllers\Auth\ResetPasswordController;
 use App\Domains\User\Http\Controllers\Auth\SwitchingAuthController;
 use App\Domains\User\Http\Controllers\DashboardUserController;
-use Illuminate\Foundation\Auth\EmailVerificationRequest;
-use Illuminate\Support\Facades\Route;
 use App\Domains\User\Http\Controllers\UserController;
+use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 
 
-Route::get('/',[LoginController::class,'LoginForm'])->name('LoginForm');
+Route::get('/',[LoginController::class,'LoginForm'])->name('login');
 Route::post('/PostLogin', [SwitchingAuthController::class, 'PostLogin'])->name('PostLogin');
 Route::get('dashboard', [DashboardUserController::class, 'dashboard'])->name('dashboard');
 Route::get('/logout', [LoginController::class, 'Logout'])->name('Logout');
@@ -40,3 +41,5 @@ Route::get('reset-password/{token}', [ResetPasswordController::class, 'showReset
 Route::post('reset-password', [ResetPasswordController::class, 'resetPassword'])->name('password.update');
 
 Route::resource('users', UserController::class)->middleware('auth');
+Route::get('developer-dashboard', [DeveloperAuthController::class, 'dashboard'])
+    ->name('developer-dashboard')->middleware('auth:developer');

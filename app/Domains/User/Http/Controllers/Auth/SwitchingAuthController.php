@@ -44,7 +44,7 @@ class SwitchingAuthController extends Controller
 
         if (Admin::where('email', $credentials['email'])->exists()) {
             if ($this->adminAuthService->attemptLogin($credentials)) {
-                return redirect()->route('dashboard');
+                return redirect()->route('developer-dashboard');
             }
         }
 
@@ -54,7 +54,6 @@ class SwitchingAuthController extends Controller
             }
         }
 
-        // 4. Not found in any table
         return back()->with('error', 'Invalid credentials.');
     }
 }

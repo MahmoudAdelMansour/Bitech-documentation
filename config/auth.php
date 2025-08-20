@@ -50,6 +50,11 @@ return [
             'provider' => 'developers',
         ],
 
+        'developer-api' => [
+            'driver' => 'jwt',
+            'provider' => 'developers',
+        ],
+
         'admin' => [
             'driver'   => 'session',
             'provider' => 'admins',
