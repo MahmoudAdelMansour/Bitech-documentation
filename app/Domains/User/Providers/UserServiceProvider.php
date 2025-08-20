@@ -3,6 +3,7 @@
 namespace App\Domains\User\Providers;
 
 use App\Domains\User\Repositories\Contracts\UserRepositoryInterface;
+use App\Domains\User\Repositories\UserRepository;
 use Illuminate\Support\ServiceProvider;
 
 class UserServiceProvider extends ServiceProvider
@@ -12,7 +13,10 @@ class UserServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        $this->app->bind(UserRepositoryInterface::class);
+        $this->app->bind(
+            UserRepositoryInterface::class,
+            UserRepository::class
+        );
     }
 
     /**
@@ -20,6 +24,6 @@ class UserServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        $this->loadViewsFrom(__DIR__.'/../routes/user.php' , 'users');
     }
 }

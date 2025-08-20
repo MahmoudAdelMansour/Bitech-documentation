@@ -1,7 +1,10 @@
 <?php
 
 namespace App\Domains\User\Repositories\Contracts;
-interface UserRepositoryInterface
-{
 
+use App\Domains\Shared\Repositories\Contracts\BaseRepositoryInterface;
+
+interface UserRepositoryInterface extends BaseRepositoryInterface
+{
+    public function findByEmail(string $email);
 }
