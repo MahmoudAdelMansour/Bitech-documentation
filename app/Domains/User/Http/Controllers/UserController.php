@@ -2,17 +2,16 @@
 
 namespace App\Domains\User\Http\Controllers;
 
-use App\Domains\User\Queries\GetUserByIdQuery;
-use App\Http\Controllers\Controller;
 use App\CQRS\CommandBus;
 use App\CQRS\QueryBus;
-use App\Domains\User\Commands\CreateUserCommand;
-use App\Domains\User\Commands\UpdateUserCommand;
-use App\Domains\User\Commands\DeleteUserCommand;
-use App\Domains\User\Queries\GetAllUsersQuery;
-use App\Domains\User\Queries\GetUserQuery;
+use App\Domains\User\Commands\UserCommand\CreateUserCommand;
+use App\Domains\User\Commands\UserCommand\DeleteUserCommand;
+use App\Domains\User\Commands\UserCommand\UpdateUserCommand;
 use App\Domains\User\Http\Requests\CreateUserRequest;
 use App\Domains\User\Http\Requests\UpdateUserRequest;
+use App\Domains\User\Queries\UserQuery\GetAllUsersQuery;
+use App\Domains\User\Queries\UserQuery\GetUserByIdQuery;
+use App\Http\Controllers\Controller;
 
 class UserController extends Controller
 {

@@ -6,8 +6,8 @@ use App\Http\Controllers\Controller;
 
 class DashboardUserController extends Controller
 {
-    public function dashboard()
+    public function devDashboard()
     {
-        return view('dashboard.index');
+        return view('developer.dashboard');
     }
 }

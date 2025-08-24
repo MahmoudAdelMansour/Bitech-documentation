@@ -4,7 +4,7 @@ namespace App\Domains\User\Http\Controllers\Auth;
 
 use App\CQRS\CommandBus;
 use App\CQRS\QueryBus;
-use App\Domains\User\Commands\CreateUserCommand;
+use App\Domains\User\Commands\UserCommand\CreateUserCommand;
 use App\Domains\User\Http\Requests\CreateUserRequest;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;

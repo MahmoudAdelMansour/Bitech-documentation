@@ -5,8 +5,8 @@ namespace App\Domains\User\Http\Middleware;
 use App\Domains\User\Services\Jwt\TokenBlacklistService;
 use Closure;
 use Illuminate\Support\Facades\Redis;
-use Tymon\JWTAuth\Facades\JWTAuth;
 use Tymon\JWTAuth\Exceptions\JWTException;
+use Tymon\JWTAuth\Facades\JWTAuth;
 
 class JwtMiddleware
 {

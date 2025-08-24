@@ -2,7 +2,6 @@
 
 namespace App\Domains\User\Http\Controllers\Api\Developer;
 
-use App\Domains\User\Models\Developer;
 use App\Domains\User\Services\JWTService;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;

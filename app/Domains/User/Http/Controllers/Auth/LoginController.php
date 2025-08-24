@@ -3,8 +3,8 @@
 namespace App\Domains\User\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Session;
 use Illuminate\View\View;
 
 class LoginController extends Controller
@@ -14,19 +14,12 @@ class LoginController extends Controller
         return view('auth.login');
     }
 
-    public function logout(Request $request)
+    public function logout()
     {
-        foreach (['web', 'admin', 'developer'] as $guard) {
-            if (Auth::guard($guard)->check()) {
-                Auth::guard($guard)->logout();
-                break;
-            }
-        }
+        Auth::logout();
+        Session::flush();
 
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
-
-        return redirect()->route('LoginForm')->with('success', 'You have been logged out successfully!');
+        return redirect()->route('login')->with('success', 'You have been logged out successfully!');
     }
 
 }

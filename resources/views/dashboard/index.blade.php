@@ -1,4 +1,4 @@
-@extends('dashboard.app')
+@extends('app')
 
 @section('title', 'Dashboard')
 

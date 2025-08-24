@@ -4,10 +4,13 @@ namespace App\Domains\User\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+use Spatie\Permission\Traits\HasRoles;
 use Tymon\JWTAuth\Contracts\JWTSubject;
 
 class Developer extends Authenticatable implements JWTSubject
 {
+    use notifiable, HasRoles;
     protected $fillable = [
         'name',
         'email',

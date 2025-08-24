@@ -38,22 +38,27 @@ class SwitchingAuthController extends Controller
 
         if (User::where('email', $credentials['email'])->exists()) {
             if ($this->userAuthService->attemptLogin($credentials)) {
-                return redirect()->route('dashboard');
+                return redirect()->route('admin-dashboard');
             }
         }
 
         if (Admin::where('email', $credentials['email'])->exists()) {
             if ($this->adminAuthService->attemptLogin($credentials)) {
-                return redirect()->route('developer-dashboard');
+                return redirect()->route('admin-dashboard');
             }
         }
 
         if (Developer::where('email', $credentials['email'])->exists()) {
             if ($this->developerAuthService->attemptLogin($credentials)) {
-                return redirect()->route('dashboard');
+                return redirect()->route('developer-dashboard');
             }
         }
 
         return back()->with('error', 'Invalid credentials.');
+    }
+
+    public function adminDashboard()
+    {
+        return view('dashboard.index');
     }
 }
