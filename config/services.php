@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'abin' => [
+        'base_url' => env('ABIN_BASE_URL', 'https://jsonplaceholder.typicode.com'),
+        'token' => env('ABIN_TOKEN'),
+    ],
+
 ];
