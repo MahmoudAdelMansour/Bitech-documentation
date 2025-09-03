@@ -17,7 +17,14 @@ class CreateDocumentationCommandHandler
     public function handle(CreateDocumentationCommand $command)
     {
         return $this->repository->create([
-            //
+            'title' => $command->title,
+            'description' => $command->description,
+            'example_request' => $command->example_request,
+            'example_resource' => $command->example_resource,
+            'type' => $command->type,
+            'header' => $command->header,
+            'base_url' => $command->base_url,
         ]);
     }
+
 }

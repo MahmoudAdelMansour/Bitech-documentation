@@ -16,6 +16,6 @@ class GetAllDocumentationQueryHandler
 
     public function handle(GetAllDocumentationQuery $query)
     {
-        return $this->repository->find($query->id);
+        return $this->repository->all();
     }
 }

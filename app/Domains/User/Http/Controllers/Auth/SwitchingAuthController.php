@@ -50,7 +50,7 @@ class SwitchingAuthController extends Controller
 
         if (Developer::where('email', $credentials['email'])->exists()) {
             if ($this->developerAuthService->attemptLogin($credentials)) {
-                return redirect()->route('developer-dashboard');
+                return redirect()->route('developer.docs');
             }
         }
 

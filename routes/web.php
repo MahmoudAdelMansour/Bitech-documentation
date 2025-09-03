@@ -1,5 +1,9 @@
 <?php
 
+use App\Domains\API\Http\Controllers\ApiPlaygroundController;
+use App\Domains\Documentation\Http\Controllers\ApiDocumentController;
+use App\Domains\Documentation\Http\Controllers\DeveloperDocumentController;
+use App\Domains\Documentation\Http\Controllers\DocumentController;
 use App\Domains\User\Http\Controllers\Auth\ForgotPasswordController;
 use App\Domains\User\Http\Controllers\Auth\LoginController;
 use App\Domains\User\Http\Controllers\Auth\RegisterController;
@@ -45,10 +49,7 @@ Route::post('forgot-password', [ForgotPasswordController::class, 'sendResetLinkE
 Route::get('reset-password/{token}', [ResetPasswordController::class, 'showResetForm'])->name('password.reset');
 Route::post('reset-password', [ResetPasswordController::class, 'resetPassword'])->name('password.update');
 
-Route::get('developer-dashboard', [DashboardUserController::class, 'devDashboard'])
-    ->name('developer-dashboard')->middleware('auth:developer');
 
-// routes/web.php - Add these routes
 
 Route::middleware('auth:admin')->group(function () {
     Route::get('/management', [UserManagementController::class, 'index'])->name('management.index');
@@ -60,3 +61,16 @@ Route::middleware('auth:admin')->group(function () {
 Route::resource('users', UserController::class)->middleware('auth:admin');
 Route::resource('roles', RoleController::class)->middleware('auth:admin');
 Route::resource('permissions', PermissionController::class)->middleware('auth:admin');
+Route::resource('documents', DocumentController::class)->middleware('auth:admin');
+
+
+Route::get('/developer/docs', [DeveloperDocumentController::class, 'index'])
+    ->name('developer.docs')
+    ->middleware('auth:developer');
+
+
+Route::get('/api-playground', [ApiPlaygroundController::class, 'index'])->name('api.playground');
+Route::post('/api-playground/send', [ApiPlaygroundController::class, 'send'])->name('api.playground.send');
+
+Route::get('/api-docs', [ApiDocumentController::class, 'index'])->name('api.docs');
+Route::post('/api-docs/test', [ApiDocumentController::class, 'sendRequest'])->name('api.docs.test');

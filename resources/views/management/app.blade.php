@@ -16,7 +16,7 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container-fluid">
         <a class="navbar-brand fw-bold" href="{{ route('admin-dashboard') }}">
-            <i class="fas fa-users-cog me-2"></i>Api Documentation</a>
+            Api Documentation</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                 data-bs-target="#navbarNav" aria-controls="navbarNav"
                 aria-expanded="false" aria-label="Toggle navigation">
@@ -68,6 +68,7 @@
                 <li class="list-group-item"><a href="{{ route('management.index') }}" class="text-decoration-none">Manage Clients</a></li>
                 <li class="list-group-item"><a href="{{ route('roles.index') }}" class="text-decoration-none">Roles</a></li>
                 <li class="list-group-item"><a href="{{ route('permissions.index') }}" class="text-decoration-none">Permissions</a></li>
+                <li class="list-group-item"><a href="{{ route('documents.index') }}" class="text-decoration-none">Api Reference</a></li>
             </ul>
         </div>
 

@@ -7,6 +7,7 @@
     "license": "MIT",
     "require": {
         "php": "^8.2",
+        "guzzlehttp/guzzle": "^7.9",
         "laravel/framework": "^12.0",
         "laravel/sanctum": "^4.0",
         "laravel/tinker": "^2.10.1",
@@ -28,7 +29,9 @@
             "App\\": "app/",
             "App\\Domains\\Documentation\\": "app/Domains/Documentation/",
             "App\\Domains\\API\\": "app/Domains/API/",
-            "App\\Domains\\User\\": "app/Domains/User/"
+            "App\\Domains\\User\\": "app/Domains/User/",
+            "Database\\Seeders\\": "database/seeders/",
+            "Database\\Factories\\": "database/factories/"
         }
     },
 

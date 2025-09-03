@@ -1,7 +1,7 @@
 
 @extends('management.app')
 
-@section('title', 'User Management Dashboard')
+@section('title', 'User Management Role')
 
 @section('content')
     <div class="row">

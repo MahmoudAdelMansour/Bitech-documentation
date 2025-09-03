@@ -14,7 +14,22 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
 //            UserSeeder::class,
-            RolePermissionSeeder::class,
+//            RolePermissionSeeder::class,
+            AuthDocumentSeeder::class,
+            TeamDocumentSeeder::class,
+            NeighbourhoodDocumentSeeder::class,
+            DepartmentDocumentSeeder::class,
+            ReportDocumentSeeder::class,
+            ReportCustomFieldDocumentSeeder::class,
+            ReportMediaDocumentSeeder::class,
+            EmployeeDocumentSeeder::class,
+            SettingDocumentSeeder::class,
+            CustomFieldDocumentSeeder::class,
+            AttendanceDocumentSeeder::class,
+            PusherNotificationDocumentSeeder::class,
+            ConfigrationDocumentSeeder::class,
+            ViolationDocumentSeeder::class,
+            WereHouseDocumentSeeder::class,
         ]);
     }
 }

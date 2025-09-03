@@ -1,4 +1,5 @@
 @extends('app')
+@section('title', 'Role')
 
 @section('content')
     <div class="container">

@@ -4,8 +4,9 @@ namespace App\Domains\Documentation\Commands;
 
 class DeleteDocumentationCommand
 {
-    public function __construct()
+    public int $id;
+    public function __construct(int $id)
     {
-        //
+        $this->id = $id;
     }
 }

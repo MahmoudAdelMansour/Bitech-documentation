@@ -2,13 +2,13 @@
 
 namespace App\Domains\Documentation\Repositories;
 
-use App\Domains\Documentation\Models\Documentation;
+use App\Domains\Documentation\Models\Document;
 use App\Domains\Documentation\Repositories\Contracts\DocumentationRepositoryInterface;
-use App\Domains\Shared\Repositories\BaseRepository;
+use App\Domains\Shared\Repositories\Contracts\BaseRepository;
 
 class DocumentationRepository extends BaseRepository implements DocumentationRepositoryInterface
 {
-    public function __construct(Documentation $model)
+    public function __construct(Document $model)
     {
         parent::__construct($model);
     }
