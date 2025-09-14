@@ -12,6 +12,7 @@ class UpdateDocumentationCommand
     public string $type;
     public string $header;
     public string $base_url;
+    public string $status;
 
     public function __construct(int $id, array $data)
     {
@@ -23,6 +24,7 @@ class UpdateDocumentationCommand
         $this->type = $data['type'] ?? '';
         $this->header = $this->cleanCodeString($data['header'] ?? '');
         $this->base_url = $data['base_url'] ?? '';
+        $this->status = $data['status'] ?? '';
     }
 
     private function cleanCodeString($input): string

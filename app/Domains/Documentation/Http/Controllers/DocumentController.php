@@ -9,6 +9,7 @@ use App\Domains\Documentation\Commands\DeleteDocumentationCommand;
 use App\Domains\Documentation\Commands\UpdateDocumentationCommand;
 use App\Domains\Documentation\Http\Requests\CreateDocumentRequest;
 use App\Domains\Documentation\Http\Requests\UpdateDocumentRequest;
+use App\Domains\Documentation\Models\Document;
 use App\Domains\Documentation\Queries\GetAllDocumentationQuery;
 use App\Domains\Documentation\Queries\GetDocumentationByIdQuery;
 use App\Http\Controllers\Controller;
@@ -88,4 +89,14 @@ class DocumentController extends Controller
         $this->commandBus->dispatch(new DeleteDocumentationCommand($id));
         return redirect()->route('documents.index')->with('success', 'Document deleted successfully!');
     }
+
+    public function toggleStatus($id)
+    {
+        $doc = Document::findOrFail($id);
+        $doc->status = $doc->status === 'active' ? 'inactive' : 'active';
+        $doc->save();
+
+        return redirect()->back()->with('success', 'Status updated successfully.');
+    }
+
 }

@@ -1,31 +1,26 @@
-
-@extends('management.app')
+@extends('app')
 
 @section('title', 'User Management Role')
 
 @section('content')
+    <?php
+        $countAdmin = \App\Domains\User\Models\Admin::count();
+        $countDeveloper = \App\Domains\User\Models\Developer::count();
+    ?>
     <div class="row">
         <div class="col-12">
             <h1 class="mb-4">
-                <i class="fas fa-users me-2"></i>User Management Dashboard
+                <i class="fas fa-users me-2"></i>Management Role
             </h1>
 
             <!-- Navigation Tabs -->
             <ul class="nav nav-pills nav-fill mb-4" id="userTabs" role="tablist">
                 <li class="nav-item" role="presentation">
-                    <button class="nav-link {{ $activeTab === 'clients' ? 'active' : '' }}"
-                            id="clients-tab" data-bs-toggle="pill" data-bs-target="#clients"
-                            type="button" role="tab" onclick="updateTab('clients')">
-                        <i class="fas fa-user me-2"></i>
-                        Clients <span class="badge bg-secondary ms-1">{{ count($users) }}</span>
-                    </button>
-                </li>
-                <li class="nav-item" role="presentation">
                     <button class="nav-link {{ $activeTab === 'admins' ? 'active' : '' }}"
                             id="admins-tab" data-bs-toggle="pill" data-bs-target="#admins"
                             type="button" role="tab" onclick="updateTab('admins')">
                         <i class="fas fa-user-shield me-2"></i>
-                        Admins <span class="badge bg-secondary ms-1">{{ count($admins) }}</span>
+                        Admins <span class="badge bg-secondary ms-1">{{ $countAdmin }}</span>
                     </button>
                 </li>
                 <li class="nav-item" role="presentation">
@@ -33,50 +28,17 @@
                             id="developers-tab" data-bs-toggle="pill" data-bs-target="#developers"
                             type="button" role="tab" onclick="updateTab('developers')">
                         <i class="fas fa-code me-2"></i>
-                        Developers <span class="badge bg-secondary ms-1">{{ count($developers) }}</span>
+                        Developers <span class="badge bg-secondary ms-1">{{ $countDeveloper }}</span>
                     </button>
                 </li>
             </ul>
 
-            <!-- Tab Content -->
             <div class="tab-content" id="userTabsContent">
-                <!-- Clients Tab -->
-                <div class="tab-pane fade {{ $activeTab === 'clients' ? 'show active' : '' }}"
-                     id="clients" role="tabpanel">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h3><i class="fas fa-user me-2"></i>Clients Management</h3>
-                        <a href="{{ route('users.create') }}" class="btn btn-primary">
-                            <i class="fas fa-plus me-1"></i>Add New Client
-                        </a>
-                    </div>
-
-                    <div class="row">
-                        @forelse($users as $user)
-                            <div class="col-md-6 col-lg-4 mb-4">
-                                @include('management.partials.user-card', [
-                                    'user' => $user,
-                                    'userType' => 'user',
-                                    'userTypeLabel' => 'Client'
-                                ])
-                            </div>
-                        @empty
-                            <div class="col-12">
-                                <div class="alert alert-info text-center">
-                                    <i class="fas fa-info-circle me-2"></i>No clients found.
-                                </div>
-                            </div>
-                        @endforelse
-                    </div>
-                </div>
-
                 <!-- Admins Tab -->
                 <div class="tab-pane fade {{ $activeTab === 'admins' ? 'show active' : '' }}"
                      id="admins" role="tabpanel">
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <h3><i class="fas fa-user-shield me-2"></i>Admins Management</h3>
-                        <button class="btn btn-primary" onclick="showCreateModal('admin')">
-                            <i class="fas fa-plus me-1"></i>Add New Admin
-                        </button>
                     </div>
 
                     <div class="row">
@@ -103,9 +65,6 @@
                      id="developers" role="tabpanel">
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <h3><i class="fas fa-code me-2"></i>Developers Management</h3>
-                        <button class="btn btn-primary" onclick="showCreateModal('developer')">
-                            <i class="fas fa-plus me-1"></i>Add New Developer
-                        </button>
                     </div>
 
                     <div class="row">
@@ -130,10 +89,7 @@
         </div>
     </div>
 
-    <!-- Role Assignment Modal -->
     @include('management.partials.role-assignment')
-
-    <!-- Permission Assignment Modal -->
     @include('management.partials.permission-assignment')
 
 @endsection

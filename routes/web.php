@@ -4,15 +4,19 @@ use App\Domains\API\Http\Controllers\ApiPlaygroundController;
 use App\Domains\Documentation\Http\Controllers\ApiDocumentController;
 use App\Domains\Documentation\Http\Controllers\DeveloperDocumentController;
 use App\Domains\Documentation\Http\Controllers\DocumentController;
+use App\Domains\Documentation\Http\Controllers\PackageController;
+use App\Domains\Documentation\Http\Controllers\SubscriptionController;
 use App\Domains\User\Http\Controllers\Auth\ForgotPasswordController;
 use App\Domains\User\Http\Controllers\Auth\LoginController;
 use App\Domains\User\Http\Controllers\Auth\RegisterController;
 use App\Domains\User\Http\Controllers\Auth\ResetPasswordController;
 use App\Domains\User\Http\Controllers\Auth\SwitchingAuthController;
+use App\Domains\User\Http\Controllers\CountController;
 use App\Domains\User\Http\Controllers\DashboardUserController;
 use App\Domains\User\Http\Controllers\PermissionController;
+use App\Domains\User\Http\Controllers\ProfileController;
 use App\Domains\User\Http\Controllers\RoleController;
-use App\Domains\User\Http\Controllers\UserController;
+use App\Domains\User\Http\Controllers\DeveloperController;
 use App\Domains\User\Http\Controllers\UserManagementController;
 use App\Domains\User\Http\Middleware\MultiAuthMiddleware;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
@@ -57,12 +61,15 @@ Route::middleware('auth:admin')->group(function () {
     Route::post('/management/remove-role', [UserManagementController::class, 'removeRole'])->name('management.remove-role');
     Route::post('/management/assign-permission', [UserManagementController::class, 'assignPermission'])->name('management.assign-permission');
     Route::post('/management/remove-permission', [UserManagementController::class, 'removePermission'])->name('management.remove-permission');
+
 });
-Route::resource('users', UserController::class)->middleware('auth:admin');
+
+Route::resource('developers', DeveloperController::class)->middleware('auth:admin');
 Route::resource('roles', RoleController::class)->middleware('auth:admin');
 Route::resource('permissions', PermissionController::class)->middleware('auth:admin');
 Route::resource('documents', DocumentController::class)->middleware('auth:admin');
-
+Route::resource('packages', PackageController::class)->middleware('auth:admin');
+Route::get('developer/profile', [ProfileController::class, 'profile'])->name('profile');
 
 Route::get('/developer/docs', [DeveloperDocumentController::class, 'index'])
     ->name('developer.docs')
@@ -73,4 +80,10 @@ Route::get('/api-playground', [ApiPlaygroundController::class, 'index'])->name('
 Route::post('/api-playground/send', [ApiPlaygroundController::class, 'send'])->name('api.playground.send');
 
 Route::get('/api-docs', [ApiDocumentController::class, 'index'])->name('api.docs');
-Route::post('/api-docs/test', [ApiDocumentController::class, 'sendRequest'])->name('api.docs.test');
+Route::match(['get', 'post'], 'api-docs/test', [ApiDocumentController::class, 'sendRequest'])->name('api.docs.test');
+
+Route::patch('/documents/{id}/toggle-status', [DocumentController::class, 'toggleStatus'])
+    ->name('documents.toggleStatus');
+
+Route::get('developer/subscription', [SubscriptionController::class, 'ShowPackage'])->name('developer.subscription');
+

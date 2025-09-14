@@ -5,6 +5,7 @@ namespace App\Domains\Documentation\Http\Controllers;
 use App\CQRS\CommandBus;
 use App\CQRS\QueryBus;
 use App\Domains\Documentation\Queries\GetAllDocumentationQuery;
+use App\Domains\Documentation\Queries\GetDocumentOnActiveQuery;
 use App\Http\Controllers\Controller;
 
 class DeveloperDocumentController extends Controller
@@ -19,7 +20,7 @@ class DeveloperDocumentController extends Controller
 
     public function index()
     {
-        $documents = $this->queryBus->dispatch(new GetAllDocumentationQuery());
+        $documents = $this->queryBus->dispatch(new GetDocumentOnActiveQuery());
         return view('developer.dashboard', compact('documents'));
     }
 }

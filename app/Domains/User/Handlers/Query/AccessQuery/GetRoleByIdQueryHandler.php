@@ -16,6 +16,6 @@ class GetRoleByIdQueryHandler
 
     public function handle(GetRoleByIdQuery $query)
     {
-        return Role::findById($query->id);
+            return Role::find($query->id);
     }
 }

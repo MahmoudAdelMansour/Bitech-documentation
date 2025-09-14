@@ -30,6 +30,7 @@ class UpdateDocumentRequest extends FormRequest
             'type' => 'nullable|string|in:GET,POST,PUT,DELETE,PATCH',
             'header' => 'nullable|string',
             'base_url' => 'nullable|string|url',
+            'status' => 'nullable|string|in:active,inactive',
         ];
     }
 

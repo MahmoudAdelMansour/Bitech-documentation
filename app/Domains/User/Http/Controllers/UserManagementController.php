@@ -14,17 +14,13 @@ class UserManagementController extends Controller
 {
     public function index(Request $request)
     {
-        $activeTab = $request->get('tab', 'clients');
+        $activeTab = $request->get('tab', 'developers');
 
         $users = [];
         $admins = [];
         $developers = [];
 
-        // Load data based on active tab
         switch($activeTab) {
-            case 'clients':
-                $users = User::with(['roles', 'permissions'])->get();
-                break;
             case 'admins':
                 $admins = Admin::with(['roles', 'permissions'])->get();
                 break;
@@ -32,7 +28,6 @@ class UserManagementController extends Controller
                 $developers = Developer::with(['roles', 'permissions'])->get();
                 break;
             default:
-                // Load all for initial view
                 $users = User::with(['roles', 'permissions'])->get();
                 $admins = Admin::with(['roles', 'permissions'])->get();
                 $developers = Developer::with(['roles', 'permissions'])->get();

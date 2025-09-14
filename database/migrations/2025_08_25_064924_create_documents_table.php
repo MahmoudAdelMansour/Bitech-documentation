@@ -17,14 +17,14 @@ return new class extends Migration
             $table->text('description')->nullable();
             $table->json('example_request')->nullable();
             $table->json('example_resource')->nullable();
-            $table->enum('type',['GET','POST','put','DELETE','PATCH'])->default('GET');
+            $table->enum('type',['GET','POST','put','DELETE','PATCH'])->default('GET'); // text enum Class
             $table->json('header')->nullable();
             $table->text('base_url')->nullable();
             $table->timestamps();
         });
     }
 
-    /**
+    /**.
      * Reverse the migrations.
      */
     public function down(): void

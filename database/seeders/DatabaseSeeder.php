@@ -13,8 +13,9 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
-//            UserSeeder::class,
-//            RolePermissionSeeder::class,
+            UserSeeder::class,
+            RolePermissionSeeder::class,
+            PackageSeeder::class,
             AuthDocumentSeeder::class,
             TeamDocumentSeeder::class,
             NeighbourhoodDocumentSeeder::class,
@@ -30,6 +31,8 @@ class DatabaseSeeder extends Seeder
             ConfigrationDocumentSeeder::class,
             ViolationDocumentSeeder::class,
             WereHouseDocumentSeeder::class,
+            PackageSeeder::class,
+            DeveloperSeeder::class,
         ]);
     }
 }

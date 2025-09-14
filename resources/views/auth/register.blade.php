@@ -35,7 +35,7 @@
                     <hr>
 
                     <div class="text-center">
-                        <a href="{{ route('LoginForm') }}">Already have an account? Login</a>
+                        <a href="{{ route('login') }}">Already have an account? Login</a>
                     </div>
                 </div>
             </div>

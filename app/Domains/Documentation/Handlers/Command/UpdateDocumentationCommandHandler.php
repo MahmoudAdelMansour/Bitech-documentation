@@ -26,6 +26,7 @@ class UpdateDocumentationCommandHandler
             'type' => $command->type,
             'header' => $command->header,
             'base_url' => $command->base_url,
+            'status' => $command->status,
         ]);
     }
 }

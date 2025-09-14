@@ -2,7 +2,12 @@
 
 namespace App\Domains\User\Models;
 
+use App\Domains\Documentation\Models\Package;
+use App\Domains\Documentation\Models\Subscribe;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
@@ -15,6 +20,7 @@ class Developer extends Authenticatable implements JWTSubject
         'name',
         'email',
         'password',
+        'package_id',
     ];
 
     /**
@@ -49,4 +55,15 @@ class Developer extends Authenticatable implements JWTSubject
     {
         return [];
     }
+
+    public function package(): BelongsTo
+    {
+        return $this->belongsTo(Package::class);
+    }
+
+    public function subscription(): HasOne
+    {
+        return $this->hasOne(Subscribe::class, 'developer_id');
+    }
+
 }

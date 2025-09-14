@@ -48,18 +48,24 @@
                                 @endif
                             </div>
 
-                            <div class="card-footer bg-transparent">
-                                <div class="btn-group w-100" role="group">
-                                    <a href="{{ route('documents.show', $doc->id) }}"
-                                       class="btn btn-outline-primary btn-sm">
+                            <div class="card-footer bg-transparent d-flex justify-content-between">
+                                <form action="{{ route('documents.toggleStatus', $doc->id) }}" method="POST">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="submit"
+                                            class="btn btn-sm {{ $doc->status === 'active' ? 'btn-success' : 'btn-secondary' }}">
+                                        {{ ucfirst($doc->status) }}
+                                    </button>
+                                </form>
+
+                                <div class="btn-group">
+                                    <a href="{{ route('documents.show', $doc->id) }}" class="btn btn-outline-primary btn-sm">
                                         <i class="fas fa-eye"></i> View
                                     </a>
-                                    <a href="{{ route('documents.edit', $doc->id) }}"
-                                       class="btn btn-outline-secondary btn-sm">
+                                    <a href="{{ route('documents.edit', $doc->id) }}" class="btn btn-outline-secondary btn-sm">
                                         <i class="fas fa-edit"></i> Edit
                                     </a>
-                                    <form action="{{ route('documents.destroy', $doc->id) }}"
-                                          method="POST" class="d-inline">
+                                    <form action="{{ route('documents.destroy', $doc->id) }}" method="POST" class="d-inline">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit"
@@ -70,6 +76,7 @@
                                     </form>
                                 </div>
                             </div>
+
                         </div>
                     </div>
                 @endforeach

@@ -2,6 +2,7 @@
 
 namespace App\Domains\API\Http\Controllers;
 
+use App\Domains\Documentation\Models\Subscribe;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
@@ -13,7 +14,7 @@ class ApiPlaygroundController extends Controller
         $baseUrl = rtrim(config('services.abin.base_url'), '/');
 
         return view('api.playground', [
-            
+
             'defaults' => [
                 'method'  => 'GET',
                 'url'     => $baseUrl . '/posts/1',
@@ -33,6 +34,26 @@ class ApiPlaygroundController extends Controller
 
     public function send(Request $request)
     {
+        $developer = auth('developer')->user();
+
+        if (!$developer || !$developer->subscription) {
+            return view('api.playground', [
+                'defaults'    => [],
+                'requestInfo' => null,
+                'responseInfo'=> null,
+                'error'       => 'You do not have an active subscription.',
+            ]);
+        }
+
+        if ($developer->subscription->remaining <= 0) {
+            return view('api.playground', [
+                'defaults'    => [],
+                'requestInfo' => null,
+                'responseInfo'=> null,
+                'error'       => 'Your subscription has expired. Please renew.',
+            ]);
+        }
+
         $validated = $request->validate([
             'method'  => 'required|in:GET,POST,PUT,PATCH,DELETE',
             'url'     => 'required|url',
@@ -48,7 +69,7 @@ class ApiPlaygroundController extends Controller
             $body    = $this->parseJsonField($validated['body'] ?? '{}');
         } catch (\JsonException $e) {
             return back()
-                ->withErrors(['json' => 'خطأ في تنسيق JSON: ' . $e->getMessage()])
+                ->withErrors(['json' => 'Invalid JSON format: ' . $e->getMessage()])
                 ->withInput();
         }
 
@@ -58,10 +79,7 @@ class ApiPlaygroundController extends Controller
                 ->retry(1, 200);
 
             if (!empty($headers) && is_array($headers)) {
-                $cleanHeaders = array_filter($headers, function($value) {
-                    return !empty(trim($value));
-                });
-
+                $cleanHeaders = array_filter($headers, fn($value) => !empty(trim($value)));
                 if (!empty($cleanHeaders)) {
                     $http = $http->withHeaders($cleanHeaders);
                 }
@@ -70,17 +88,13 @@ class ApiPlaygroundController extends Controller
             $start = microtime(true);
 
             if (in_array($validated['method'], ['POST', 'PUT', 'PATCH'])) {
-                if (!empty($query) && is_array($query)) {
-                    $response = $http->{strtolower($validated['method'])}($validated['url'], $body, $query);
-                } else {
-                    $response = $http->{strtolower($validated['method'])}($validated['url'], $body);
-                }
+                $response = !empty($query) && is_array($query)
+                    ? $http->{strtolower($validated['method'])}($validated['url'], $body, $query)
+                    : $http->{strtolower($validated['method'])}($validated['url'], $body);
             } else {
-                if (!empty($query) && is_array($query)) {
-                    $response = $http->{strtolower($validated['method'])}($validated['url'], $query);
-                } else {
-                    $response = $http->{strtolower($validated['method'])}($validated['url']);
-                }
+                $response = !empty($query) && is_array($query)
+                    ? $http->{strtolower($validated['method'])}($validated['url'], $query)
+                    : $http->{strtolower($validated['method'])}($validated['url']);
             }
 
             $durationMs = (int) ((microtime(true) - $start) * 1000);
@@ -115,6 +129,9 @@ class ApiPlaygroundController extends Controller
                 'raw_body'      => $rawBody,
             ];
 
+            // 👇 هنا بننقص عدد الـ remaining
+            $developer->subscription->decrement('remaining');
+
             return view('developer.dashboard', [
                 'defaults'    => [
                     'method'  => $validated['method'],
@@ -134,24 +151,25 @@ class ApiPlaygroundController extends Controller
                 'defaults'    => $this->keepOld($validated, $headers ?? [], $query ?? [], $body ?? []),
                 'requestInfo' => null,
                 'responseInfo'=> null,
-                'error'       => 'مشكلة اتصال: ' . $e->getMessage(),
+                'error'       => 'Connection issue: ' . $e->getMessage(),
             ]);
         } catch (\Illuminate\Http\Client\RequestException $e) {
             return view('api.playground', [
                 'defaults'    => $this->keepOld($validated, $headers ?? [], $query ?? [], $body ?? []),
                 'requestInfo' => null,
                 'responseInfo'=> null,
-                'error'       => 'خطأ في الـ Request: ' . $e->getMessage() . ' (Status: ' . $e->response?->status() . ')',
+                'error'       => 'Request error: ' . $e->getMessage() . ' (Status: ' . $e->response?->status() . ')',
             ]);
         } catch (\Throwable $e) {
             return view('api.playground', [
                 'defaults'    => $this->keepOld($validated, $headers ?? [], $query ?? [], $body ?? []),
                 'requestInfo' => null,
                 'responseInfo'=> null,
-                'error'       => 'حصل خطأ غير متوقع: ' . $e->getMessage(),
+                'error'       => 'Unexpected error occurred: ' . $e->getMessage(),
             ]);
         }
     }
+
 
 
     private function parseJsonField($jsonString)

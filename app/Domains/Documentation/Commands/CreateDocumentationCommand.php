@@ -11,6 +11,7 @@ class CreateDocumentationCommand
     public string $type;
     public string $header;
     public string $base_url;
+    public string $status;
 
     public function __construct(array $data)
     {
@@ -21,6 +22,7 @@ class CreateDocumentationCommand
         $this->type = $data['type'];
         $this->header = $this->cleanCodeString($data['header'] ?? '');
         $this->base_url = $data['base_url'];
+        $this->status = 'active';
     }
 
 

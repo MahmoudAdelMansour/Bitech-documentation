@@ -17,4 +17,9 @@ class DocumentationRepository extends BaseRepository implements DocumentationRep
     {
         return $this->model->where('slug', $slug)->first();
     }
+
+    public function getByStatus(string $status)
+    {
+        return $this->model->where('status', $status)->get();
+    }
 }

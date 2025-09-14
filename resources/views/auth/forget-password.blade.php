@@ -26,7 +26,7 @@
 
                     <hr>
                     <div class="text-center">
-                        <a href="{{ route('LoginForm') }}">Back to Login</a>
+                        <a href="{{ route('login') }}">Back to Login</a>
                     </div>
                 </div>
             </div>

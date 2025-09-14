@@ -14,6 +14,7 @@ class Document extends Model
         'type',
         'header',
         'base_url',
+        'status',
     ];
 
 

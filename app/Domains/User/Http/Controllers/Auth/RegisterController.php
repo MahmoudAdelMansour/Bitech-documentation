@@ -4,8 +4,8 @@ namespace App\Domains\User\Http\Controllers\Auth;
 
 use App\CQRS\CommandBus;
 use App\CQRS\QueryBus;
-use App\Domains\User\Commands\UserCommand\CreateUserCommand;
-use App\Domains\User\Http\Requests\CreateUserRequest;
+use App\Domains\User\Commands\UserCommand\CreateDeveloperCommand;
+use App\Domains\User\Http\Requests\CreateDeveloperRequest;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 
@@ -17,7 +17,7 @@ class RegisterController extends Controller
     public function __construct(CommandBus $commandBus, QueryBus $queryBus)
     {
         $this->commandBus = $commandBus;
-        $this->queryBus   = $queryBus;
+        $this->queryBus = $queryBus;
     }
 
     /**
@@ -31,20 +31,12 @@ class RegisterController extends Controller
     /**
      * Handle user registration.
      */
-    public function postRegister(CreateUserRequest $request)
+    public function postRegister(CreateDeveloperRequest $request)
     {
-        // 1. Create User via CommandBus
-        $user = $this->commandBus->dispatch(
-            new CreateUserCommand($request->validated())
-        );
-
-        // 2. Auto-login the user
+        $user = $this->commandBus->dispatch(new CreateDeveloperCommand($request->validated()));
         Auth::login($user);
-
-        // 3. Send verification email
         $user->sendEmailVerificationNotification();
 
-        // 4. Redirect to email verification notice
         return redirect()->route('verification.notice')
             ->with('message', 'Account created! Please verify your email.');
     }
