@@ -43,12 +43,19 @@ class ApiDocumentController extends Controller
             'api_id'  => 'required|integer',
         ]);
 
+        $documents = Document::all();
+
         try {
             $headers = $this->parseJsonField($validated['headers'] ?? '{}');
             $query   = $this->parseJsonField($validated['query'] ?? '{}');
             $body    = $this->parseJsonField($validated['body'] ?? '{}');
         } catch (\JsonException $e) {
-            return redirect()->back()->with('error', 'خطأ في تنسيق JSON: ' . $e->getMessage());
+            return view('developer.dashboard', [
+                'documents' => $documents,
+                'requestInfo' => null,
+                'responseInfo' => null,
+                'error' => 'خطأ في تنسيق JSON: ' . $e->getMessage(),
+            ])->withInput();
         }
 
         try {
@@ -57,7 +64,10 @@ class ApiDocumentController extends Controller
                 ->retry(1, 200);
 
             if (!empty($headers) && is_array($headers)) {
-                $cleanHeaders = array_filter($headers, fn($value) => !empty(trim($value)));
+                $cleanHeaders = array_filter($headers, function($value) {
+                    return !empty(trim($value));
+                });
+
                 if (!empty($cleanHeaders)) {
                     $http = $http->withHeaders($cleanHeaders);
                 }
@@ -66,13 +76,17 @@ class ApiDocumentController extends Controller
             $start = microtime(true);
 
             if (in_array($validated['method'], ['POST', 'PUT', 'PATCH'])) {
-                $response = !empty($query) && is_array($query)
-                    ? $http->{strtolower($validated['method'])}($validated['url'], $body, $query)
-                    : $http->{strtolower($validated['method'])}($validated['url'], $body);
+                if (!empty($query) && is_array($query)) {
+                    $response = $http->{strtolower($validated['method'])}($validated['url'], $body, $query);
+                } else {
+                    $response = $http->{strtolower($validated['method'])}($validated['url'], $body);
+                }
             } else {
-                $response = !empty($query) && is_array($query)
-                    ? $http->{strtolower($validated['method'])}($validated['url'], $query)
-                    : $http->{strtolower($validated['method'])}($validated['url']);
+                if (!empty($query) && is_array($query)) {
+                    $response = $http->{strtolower($validated['method'])}($validated['url'], $query);
+                } else {
+                    $response = $http->{strtolower($validated['method'])}($validated['url']);
+                }
             }
 
             $durationMs = (int) ((microtime(true) - $start) * 1000);
@@ -111,19 +125,36 @@ class ApiDocumentController extends Controller
                 $developer->subscription->decrement('remaining');
             }
 
-            return redirect()->back()->with([
-                'requestInfo'  => $requestInfo,
+            return view('developer.dashboard', [
+                'documents' => $documents,
+                'requestInfo' => $requestInfo,
                 'responseInfo' => $responseInfo,
-                'error'        => null,
-                'api_id'       => $validated['api_id'],
-            ]);
+                'error' => null,
+            ])->with('api_id', $validated['api_id']);
 
         } catch (\Illuminate\Http\Client\ConnectionException $e) {
-            return redirect()->back()->with('error', 'مشكلة اتصال: ' . $e->getMessage());
+            return view('developer.dashboard', [
+                'documents' => $documents,
+                'requestInfo' => null,
+                'responseInfo' => null,
+                'error' => 'مشكلة اتصال: ' . $e->getMessage(),
+            ])->with('api_id', $validated['api_id']);
+
         } catch (\Illuminate\Http\Client\RequestException $e) {
-            return redirect()->back()->with('error', 'خطأ في الـ Request: ' . $e->getMessage() . ' (Status: ' . ($e->response?->status() ?? 'N/A') . ')');
+            return view('developer.dashboard', [
+                'documents' => $documents,
+                'requestInfo' => null,
+                'responseInfo' => null,
+                'error' => 'خطأ في الـ Request: ' . $e->getMessage() . ' (Status: ' . ($e->response?->status() ?? 'N/A') . ')',
+            ])->with('api_id', $validated['api_id']);
+
         } catch (\Throwable $e) {
-            return redirect()->back()->with('error', 'حصل خطأ غير متوقع: ' . $e->getMessage());
+            return view('developer.dashboard', [
+                'documents' => $documents,
+                'requestInfo' => null,
+                'responseInfo' => null,
+                'error' => 'حصل خطأ غير متوقع: ' . $e->getMessage(),
+            ])->with('api_id', $validated['api_id']);
         }
     }
 

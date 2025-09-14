@@ -19,7 +19,7 @@ return new class extends Migration
             $table->foreignIdFor(Package::class);
             $table->date('start');
             $table->date('end');
-            $table->integer('remaining');
+            $table->string('remaining');
             $table->timestamps();
         });
     }

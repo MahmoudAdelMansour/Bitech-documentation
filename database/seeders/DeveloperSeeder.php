@@ -21,7 +21,7 @@ class DeveloperSeeder extends Seeder
                 'package_id' => null,
            ],
             [
-                'name' => 'developer2',
+                'name' => 'developer1',
                 'email' => 'derveloper1@test.com',
                 'password' => bcrypt('password'),
                 'package_id' => '1',

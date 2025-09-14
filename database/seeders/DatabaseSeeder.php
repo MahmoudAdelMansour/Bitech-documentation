@@ -13,7 +13,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
-            UserSeeder::class,
+            AdminSeeder::class,
             RolePermissionSeeder::class,
             PackageSeeder::class,
             AuthDocumentSeeder::class,
@@ -33,6 +33,7 @@ class DatabaseSeeder extends Seeder
             WereHouseDocumentSeeder::class,
             PackageSeeder::class,
             DeveloperSeeder::class,
+            SubscribeSeeder::class,
         ]);
     }
 }

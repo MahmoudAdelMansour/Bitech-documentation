@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -13,31 +12,37 @@ class PackageSeeder extends Seeder
      */
     public function run(): void
     {
-        DB::table('packages')->insert([
+        DB::table('packages')->updateOrInsert(
+            ['slug' => 'free'],
             [
                 'name' => 'Free',
-                'slug' => 'free',
                 'description' => 'Free plan with limited requests',
                 'limited' => 100,
                 'is_active' => true,
                 'price' => null,
-            ],
+            ]
+        );
+
+        DB::table('packages')->updateOrInsert(
+            ['slug' => 'pro'],
             [
                 'name' => 'Pro',
-                'slug' => 'pro',
                 'description' => 'Pro plan with higher limits',
                 'limited' => 1000,
                 'is_active' => true,
                 'price' => 100,
-            ],
+            ]
+        );
+
+        DB::table('packages')->updateOrInsert(
+            ['slug' => 'enterprise'],
             [
                 'name' => 'Enterprise',
-                'slug' => 'enterprise',
                 'description' => 'Enterprise package for company members',
-                'limited' => 'unlimited',
+                'limited' => '5000',
                 'is_active' => true,
                 'price' => 500,
-            ],
-        ]);
+            ]
+        );
     }
 }
